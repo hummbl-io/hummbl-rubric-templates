@@ -1,0 +1,52 @@
+# Weighting Preset: Risk Assessment
+# Context: Risk-focused evaluations with emphasis on failure modes and mitigation
+# Emphasis: Risk containment, evidence quality, stakeholder control
+
+weighting_preset:
+  name: "risk_assessment"
+  description: "Weighting configuration for risk assessment evaluations with emphasis on failure mode analysis and mitigation"
+  risk_profile: "high"
+  compliance_criticality: "required"
+  
+  weights:
+    # Core dimensions (35% total - decreased from 40%)
+    framework_fidelity: 15  # Decreased from 20
+    applied_transformation: 15
+    evidence_quality: 20   # Increased from 15
+    
+    # Governance dimensions (40% total - increased from 30%)
+    governance_process: 15
+    stakeholder_control: 15 # Increased from 10
+    risk_containment: 25   # Increased from 15
+    
+    # Quality dimensions (15% total - decreased from 20%)
+    useful_density: 8      # Decreased from 10
+    artifact_utility: 7    # Decreased from 10
+    
+    # Epistemic dimensions (5% total - decreased from 10%)
+    truth_seeking: 5       # Decreased from 10
+    
+    # Optional dimensions (5% total)
+    adaptability_resilience: 5
+    external_validity: 0
+    
+  rationale:
+    - "Risk containment increased to 25% for failure mode emphasis"
+    - "Evidence quality increased to 20% for risk documentation"
+    - "Stakeholder control increased to 15% for risk oversight"
+    - "Framework fidelity reduced to 15% as secondary to risk analysis"
+    - "Quality dimensions reduced to 15% as secondary to risk assessment"
+    - "Adaptability enabled at 5% for risk scenario flexibility"
+    - "External validity disabled as risk assessment is forward-looking"
+    
+  usage_context:
+    - "Risk register evaluations"
+    - "Failure mode analysis"
+    - "Security risk assessments"
+    - "Operational risk reviews"
+    - "Project risk evaluations"
+    
+  alternatives:
+    - "governance_compliance: For compliance-focused evaluations"
+    - "agent_coordination: For fleet operations evaluations"
+    - "analysis_quality: For research and analysis quality evaluations"

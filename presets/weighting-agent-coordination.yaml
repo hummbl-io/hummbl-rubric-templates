@@ -1,0 +1,52 @@
+# Weighting Preset: Agent Coordination
+# Context: Fleet operations and multi-agent coordination evaluations
+# Emphasis: Framework fidelity, governance process, external validity
+
+weighting_preset:
+  name: "agent_coordination"
+  description: "Weighting configuration for agent coordination evaluations with emphasis on operational effectiveness and external validity"
+  risk_profile: "high"
+  compliance_criticality: "required"
+  
+  weights:
+    # Core dimensions (35% total - decreased from 40%)
+    framework_fidelity: 20
+    applied_transformation: 15
+    evidence_quality: 15   # Decreased from 20
+    
+    # Governance dimensions (30% total)
+    governance_process: 15
+    stakeholder_control: 10
+    risk_containment: 15
+    
+    # Quality dimensions (15% total - decreased from 20%)
+    useful_density: 8      # Decreased from 10
+    artifact_utility: 7    # Decreased from 10
+    
+    # Epistemic dimensions (5% total - decreased from 10%)
+    truth_seeking: 5       # Decreased from 10
+    
+    # Optional dimensions (15% total - increased)
+    adaptability_resilience: 5
+    external_validity: 10  # Enabled and emphasized
+    
+  rationale:
+    - "External validity enabled at 10% for operational outcome emphasis"
+    - "Adaptability enabled at 5% for coordination flexibility"
+    - "Evidence quality reduced to 15% as operational results matter more"
+    - "Quality dimensions reduced to 15% as secondary to operational effectiveness"
+    - "Framework fidelity maintained at 20% for coordination pattern adherence"
+    - "Governance process maintained at 15% for coordination workflow"
+    - "Risk containment maintained at 15% for coordination failure handling"
+    
+  usage_context:
+    - "Multi-agent coordination evaluations"
+    - "Fleet operations assessments"
+    - "Agent interaction pattern reviews"
+    - "Coordination failure analysis"
+    - "Operational workflow evaluations"
+    
+  alternatives:
+    - "governance_compliance: For compliance-focused evaluations"
+    - "risk_assessment: For risk-focused evaluations"
+    - "analysis_quality: For research and analysis quality evaluations"

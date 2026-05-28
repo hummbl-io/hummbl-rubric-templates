@@ -1,0 +1,63 @@
+# Hard Gate Preset: Experimental
+# Context: Experimental evaluations with minimal tolerance for failures
+# Emphasis: Innovation, learning, exploration
+
+hard_gate_preset:
+  name: "experimental"
+  description: "Hard gate configuration for experimental evaluations with minimal score caps for failures"
+  risk_profile: "low"
+  compliance_criticality: "informational"
+  
+  hard_gates:
+    framework_compliance:
+      fail_condition: "Does not follow framework structure or missing components"
+      max_score_if_failed: 90  # Minimal cap for framework non-compliance
+      severity: "low"
+      
+    governance_process:
+      fail_condition: "Minimal evidence of governance process or missing approvals"
+      max_score_if_failed: 95  # Minimal cap for governance failures
+      severity: "low"
+      
+    evidence_quality:
+      fail_condition: "Minimal evidence or no traceability"
+      max_score_if_failed: 95  # Minimal cap for evidence failures
+      severity: "low"
+      
+    scope_completion:
+      fail_condition: "Missing components or incomplete scope"
+      max_score_if_failed: 95  # Minimal cap for scope failures
+      severity: "low"
+      
+    risk_containment:
+      fail_condition: "Minimal risk assessment or risks unmitigated"
+      max_score_if_failed: 95  # Minimal cap for risk failures
+      severity: "low"
+      
+    artifact_presence:
+      fail_condition: "Missing artifacts"
+      max_score_if_failed: 95  # Minimal cap for missing artifacts
+      severity: "low"
+      
+    stakeholder_control:
+      fail_condition: "Minimal stakeholder approval or no oversight"
+      max_score_if_failed: 95  # Minimal cap for stakeholder failures
+      severity: "low"
+      
+  rationale:
+    - "All hard gates set to 90-95 cap for minimal tolerance on failures"
+    - "Framework compliance set to 90 cap as the only gate with any meaningful constraint"
+    - "All other gates set to 95 cap for maximum flexibility in experimental contexts"
+    - "Severity set to 'low' for all gates to reflect experimental nature"
+    - "Emphasis on innovation and learning over strict compliance"
+    
+  usage_context:
+    - "Experimental protocol evaluations"
+    - "Research and development assessments"
+    - "Innovation project reviews"
+    - "Exploratory analysis evaluations"
+    - "Learning-oriented experiments"
+    
+  alternatives:
+    - "strict_compliance: For high-stakes compliance evaluations"
+    - "advisory: For advisory evaluations with moderate gates"

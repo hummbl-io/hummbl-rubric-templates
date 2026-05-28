@@ -1,0 +1,52 @@
+# Weighting Preset: Governance Compliance
+# Context: High-stakes governance compliance evaluations
+# Emphasis: Framework fidelity, governance process, evidence quality
+
+weighting_preset:
+  name: "governance_compliance"
+  description: "Weighting configuration for governance compliance evaluations with emphasis on framework adherence and process rigor"
+  risk_profile: "high"
+  compliance_criticality: "mandatory"
+  
+  weights:
+    # Core dimensions (50% total - increased from 40%)
+    framework_fidelity: 25  # Increased from 20
+    applied_transformation: 15
+    evidence_quality: 20   # Increased from 15
+    
+    # Governance dimensions (35% total - increased from 30%)
+    governance_process: 20 # Increased from 15
+    stakeholder_control: 15 # Increased from 10
+    risk_containment: 15
+    
+    # Quality dimensions (10% total - decreased from 20%)
+    useful_density: 5      # Decreased from 10
+    artifact_utility: 5    # Decreased from 10
+    
+    # Epistemic dimensions (5% total - decreased from 10%)
+    truth_seeking: 5       # Decreased from 10
+    
+    # Optional dimensions (0% - disabled for compliance context)
+    adaptability_resilience: 0
+    external_validity: 0
+    
+  rationale:
+    - "Framework fidelity increased to 25% for strict compliance requirements"
+    - "Evidence quality increased to 20% for audit-ready documentation"
+    - "Governance process increased to 20% for process rigor emphasis"
+    - "Stakeholder control increased to 15% for oversight requirements"
+    - "Quality dimensions reduced to 10% as secondary to compliance"
+    - "Epistemic dimensions reduced to 5% as compliance is objective"
+    - "Adaptability and external validity disabled for static compliance evaluation"
+    
+  usage_context:
+    - "NIST AI RMF compliance evaluations"
+    - "ISO 42001 compliance evaluations"
+    - "SOC 2 readiness assessments"
+    - "Regulatory compliance audits"
+    - "High-stakes governance reviews"
+    
+  alternatives:
+    - "risk_assessment: For risk-focused evaluations with different emphasis"
+    - "agent_coordination: For fleet operations evaluations"
+    - "analysis_quality: For research and analysis quality evaluations"

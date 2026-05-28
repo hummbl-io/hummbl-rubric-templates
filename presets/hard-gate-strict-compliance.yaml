@@ -1,0 +1,65 @@
+# Hard Gate Preset: Strict Compliance
+# Context: High-stakes compliance evaluations with zero tolerance for failures
+# Emphasis: Framework compliance, governance process, evidence quality
+
+hard_gate_preset:
+  name: "strict_compliance"
+  description: "Hard gate configuration for strict compliance evaluations with severe score caps for failures"
+  risk_profile: "critical"
+  compliance_criticality: "mandatory"
+  
+  hard_gates:
+    framework_compliance:
+      fail_condition: "Does not fully comply with framework requirements or missing critical controls"
+      max_score_if_failed: 0  # Zero tolerance for framework non-compliance
+      severity: "critical"
+      
+    governance_process:
+      fail_condition: "No evidence of governance process or missing required approvals"
+      max_score_if_failed: 40  # Severe cap for governance failures
+      severity: "critical"
+      
+    evidence_quality:
+      fail_condition: "Missing critical evidence or no evidence traceability"
+      max_score_if_failed: 50  # Severe cap for evidence failures
+      severity: "critical"
+      
+    scope_completion:
+      fail_condition: "Missing required framework components or incomplete scope"
+      max_score_if_failed: 60  # High cap for scope failures
+      severity: "high"
+      
+    risk_containment:
+      fail_condition: "No risk assessment or unmitigated critical risks"
+      max_score_if_failed: 50  # Severe cap for risk failures
+      severity: "high"
+      
+    artifact_presence:
+      fail_condition: "Missing required compliance artifacts"
+      max_score_if_failed: 40  # Severe cap for missing artifacts
+      severity: "medium"
+      
+    stakeholder_control:
+      fail_condition: "No stakeholder approval or missing oversight"
+      max_score_if_failed: 50  # Severe cap for stakeholder failures
+      severity: "medium"
+      
+  rationale:
+    - "Framework compliance set to 0 cap for zero tolerance on framework non-compliance"
+    - "Governance process set to 40 cap for severe consequences on governance failures"
+    - "Evidence quality set to 50 cap for severe consequences on evidence failures"
+    - "Risk containment set to 50 cap for severe consequences on risk failures"
+    - "Scope completion set to 60 cap for high but not fatal consequences on scope failures"
+    - "Artifact presence set to 40 cap for severe consequences on missing artifacts"
+    - "Stakeholder control set to 50 cap for severe consequences on oversight failures"
+    
+  usage_context:
+    - "Regulatory compliance audits"
+    - "High-stakes governance reviews"
+    - "Mandatory compliance certifications"
+    - "Critical system evaluations"
+    - "External audit preparations"
+    
+  alternatives:
+    - "advisory: For advisory evaluations with more lenient gates"
+    - "experimental: For experimental contexts with minimal gates"

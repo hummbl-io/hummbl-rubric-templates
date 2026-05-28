@@ -1,0 +1,65 @@
+# Hard Gate Preset: Advisory
+# Context: Advisory evaluations with moderate tolerance for failures
+# Emphasis: Framework guidance, process improvement, learning orientation
+
+hard_gate_preset:
+  name: "advisory"
+  description: "Hard gate configuration for advisory evaluations with moderate score caps for failures"
+  risk_profile: "medium"
+  compliance_criticality: "recommended"
+  
+  hard_gates:
+    framework_compliance:
+      fail_condition: "Does not follow framework guidance or missing recommended components"
+      max_score_if_failed: 70  # Moderate cap for framework non-compliance
+      severity: "medium"
+      
+    governance_process:
+      fail_condition: "Limited evidence of governance process or missing some approvals"
+      max_score_if_failed: 80  # Moderate cap for governance failures
+      severity: "medium"
+      
+    evidence_quality:
+      fail_condition: "Limited evidence or weak traceability"
+      max_score_if_failed: 85  # Moderate cap for evidence failures
+      severity: "low"
+      
+    scope_completion:
+      fail_condition: "Missing some recommended components or incomplete scope"
+      max_score_if_failed: 90  # Low cap for scope failures
+      severity: "low"
+      
+    risk_containment:
+      fail_condition: "Limited risk assessment or some risks unmitigated"
+      max_score_if_failed: 85  # Moderate cap for risk failures
+      severity: "low"
+      
+    artifact_presence:
+      fail_condition: "Missing some recommended artifacts"
+      max_score_if_failed: 90  # Low cap for missing artifacts
+      severity: "low"
+      
+    stakeholder_control:
+      fail_condition: "Limited stakeholder approval or minimal oversight"
+      max_score_if_failed: 85  # Moderate cap for stakeholder failures
+      severity: "low"
+      
+  rationale:
+    - "Framework compliance set to 70 cap for moderate tolerance on framework deviations"
+    - "Governance process set to 80 cap for moderate tolerance on governance gaps"
+    - "Evidence quality set to 85 cap for moderate tolerance on evidence issues"
+    - "Risk containment set to 85 cap for moderate tolerance on risk gaps"
+    - "Scope completion set to 90 cap for low tolerance on scope gaps"
+    - "Artifact presence set to 90 cap for low tolerance on missing artifacts"
+    - "Stakeholder control set to 85 cap for moderate tolerance on oversight gaps"
+    
+  usage_context:
+    - "Advisory evaluations"
+    - "Process improvement reviews"
+    - "Learning-oriented assessments"
+    - "Internal quality checks"
+    - "Development-time evaluations"
+    
+  alternatives:
+    - "strict_compliance: For high-stakes compliance evaluations"
+    - "experimental: For experimental contexts with minimal gates"
