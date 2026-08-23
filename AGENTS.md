@@ -159,6 +159,6 @@ The rubric system itself can be evaluated using the meta-evaluation methodology.
 
 ## Related Repositories
 
-- **hummbl-dev/base120**: Base120 mental models and registry (source of framework fidelity requirements)
-- **hummbl-dev/founder-mode**: Internal ops platform (governance process reference)
-- **hummbl-dev/arcana**: Multi-lens perspective generator (analysis quality reference)
+- **hummbl-io/base120**: Base120 mental models and registry (source of framework fidelity requirements)
+- **hummbl-io/founder-mode**: Internal ops platform (governance process reference)
+- **hummbl-io/arcana**: Multi-lens perspective generator (analysis quality reference)

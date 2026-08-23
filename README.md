@@ -263,9 +263,9 @@ MIT License - See LICENSE file for details
 
 ## Related HUMMBL Repositories
 
-- **hummbl-dev/founder-mode**: Internal ops platform
-- **hummbl-dev/base120**: Base120 mental models and registry
-- **hummbl-dev/arcana**: Multi-lens perspective generator
+- **hummbl-io/founder-mode**: Internal ops platform
+- **hummbl-io/base120**: Base120 mental models and registry
+- **hummbl-io/arcana**: Multi-lens perspective generator
 - **HUMMBL/kernel**: Kernel component repository
 
 ---
