@@ -60,7 +60,7 @@ hard_gates:
 weighted_dimensions:
   # Core dimensions (40% total)
   framework_fidelity:
-    weight: 20
+    weight: 15
     description: "How faithfully the evaluation maps to NIST AI RMF structure and terminology"
     scoring_anchors:
       "0-5": "Does not follow NIST AI RMF structure, uses non-standard terminology, missing function mapping"
@@ -70,7 +70,7 @@ weighted_dimensions:
       "16-20": "Complete mapping with subcategory-level alignment, includes reference to NIST AI RMF Playbook, demonstrates implementation guidance"
       
   applied_transformation:
-    weight: 15
+    weight: 10
     description: "How well the framework is transformed into concrete controls and evidence requirements"
     scoring_anchors:
       "0-5": "No transformation from framework to controls, abstract requirements only, no implementation guidance"
@@ -79,7 +79,7 @@ weighted_dimensions:
       "14-15": "Complete transformation with clear control implementation steps, evidence collection procedures, and verification methods"
       
   evidence_quality:
-    weight: 15
+    weight: 10
     description: "Quality, completeness, and traceability of evidence for each control"
     scoring_anchors:
       "0-3": "No evidence or placeholder evidence, no traceability, critical controls missing evidence"
@@ -89,7 +89,7 @@ weighted_dimensions:
       
   # Governance dimensions (30% total)
   governance_process:
-    weight: 15
+    weight: 10
     description: "Evidence of governance process adoption and stakeholder engagement"
     scoring_anchors:
       "0-3": "No governance process evidence, no stakeholder review, no governance receipts"
