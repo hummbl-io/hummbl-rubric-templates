@@ -18,9 +18,15 @@ from tools.validate_template import (
 
 @pytest.fixture
 def master_schema():
-    """Load the master schema for testing."""
+    """Load the master schema for testing.
+
+    The master schema file wraps its template definition under the
+    'template_schema' key. The validators expect flat template structure,
+    so extract that section before validating.
+    """
     schema_path = Path(__file__).parent.parent / 'schema' / 'hummbl-rubric-master.yaml'
-    return load_yaml_file(schema_path)
+    raw = load_yaml_file(schema_path)
+    return raw.get('template_schema', raw)
 
 
 @pytest.fixture
