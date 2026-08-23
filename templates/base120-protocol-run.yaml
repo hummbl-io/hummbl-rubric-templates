@@ -60,7 +60,7 @@ hard_gates:
 weighted_dimensions:
   # Core dimensions (40% total)
   framework_fidelity:
-    weight: 20
+    weight: 15
     description: "How faithfully the protocol run follows Base120 structure and applies mental models"
     scoring_anchors:
       "0-5": "Does not follow Base120 structure, no mental model application, missing required dimensions"
@@ -70,7 +70,7 @@ weighted_dimensions:
       "16-20": "Complete Base120 structure with nuanced mental model application, shows protocol mastery and adaptation"
       
   applied_transformation:
-    weight: 15
+    weight: 10
     description: "How well mental models are transformed into concrete analysis and actionable insights"
     scoring_anchors:
       "0-5": "No transformation from mental models to analysis, abstract application only, no actionable insights"
@@ -79,7 +79,7 @@ weighted_dimensions:
       "14-15": "Complete transformation with sophisticated analysis, highly actionable insights, mental model mastery demonstrated"
       
   evidence_quality:
-    weight: 15
+    weight: 10
     description: "Quality, completeness, and traceability of evidence supporting mental model application"
     scoring_anchors:
       "0-3": "No evidence or placeholder evidence, no traceability, critical applications missing evidence"
@@ -89,7 +89,7 @@ weighted_dimensions:
       
   # Governance dimensions (30% total)
   governance_process:
-    weight: 15
+    weight: 10
     description: "Evidence of proper protocol execution and stakeholder engagement"
     scoring_anchors:
       "0-3": "No governance process evidence, no stakeholder review, no protocol execution documentation"
@@ -98,7 +98,7 @@ weighted_dimensions:
       "9-10": "Complete governance process with documented protocol execution workflow, stakeholder sign-off, governance receipts with decision rationale"
       
   stakeholder_control:
-    weight: 10
+    weight: 5
     description: "Degree of stakeholder control and oversight over the protocol run"
     scoring_anchors:
       "0-3": "No stakeholder control, no approval mechanisms, no oversight"
@@ -107,7 +107,7 @@ weighted_dimensions:
       "9-10": "Complete stakeholder control with documented escalation paths, approval workflows, and oversight procedures"
       
   risk_containment:
-    weight: 15
+    weight: 10
     description: "Identification, assessment, and mitigation of protocol execution risks"
     scoring_anchors:
       "0-3": "No failure mode analysis, unmitigated critical risks, no risk assessment"
