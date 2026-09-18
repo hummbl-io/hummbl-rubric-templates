@@ -146,7 +146,7 @@ python tools/score-calculator.py evaluation-data.yaml
 
 ## Meta-Evaluation
 
-The rubric system itself can be evaluated using the meta-evaluation methodology. See `docs/meta-evaluation.md` for details on:
+The rubric system itself can be evaluated using the meta-evaluation methodology. See `docs/research/meta-evaluation.md` for details on:
 
 - Evaluating rubric quality
 - Identifying systematic weaknesses

@@ -100,7 +100,7 @@ python tools/score-calculator.py evaluation-data.yaml
 
 - `docs/design-principles.md` - Detailed rubric design methodology
 - `docs/template-schema.md` - Master template schema documentation
-- `docs/meta-evaluation.md` - How to evaluate rubrics using meta-evaluation methodology
+- `docs/research/meta-evaluation.md` - How to evaluate rubrics using meta-evaluation methodology
 - `docs/version-history.md` - Template version history
 
 ## Integration with HUMMBL Systems
