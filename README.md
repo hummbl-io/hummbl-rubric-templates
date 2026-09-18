@@ -228,7 +228,7 @@ cp templates/base120-protocol-run.yaml my-evaluation.yaml
 
 ## Meta-Evaluation
 
-The rubric system itself can be evaluated using the meta-evaluation methodology learned from the Base120 analysis. See `docs/meta-evaluation.md` for details on:
+The rubric system itself can be evaluated using the meta-evaluation methodology learned from the Base120 analysis. See `docs/research/meta-evaluation.md` for details on:
 
 - Evaluating rubric quality
 - Identifying systematic weaknesses
