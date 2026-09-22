@@ -3,16 +3,16 @@
 Tests for HUMMBL rubric template validation
 """
 
-import pytest
-import yaml
 from pathlib import Path
+
+import pytest
+
 from tools.validate_template import (
     load_yaml_file,
-    validate_parameters,
     validate_hard_gates,
-    validate_weighted_dimensions,
+    validate_parameters,
     validate_required_outputs,
-    validate_template
+    validate_weighted_dimensions,
 )
 
 

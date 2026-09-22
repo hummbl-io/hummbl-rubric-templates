@@ -11,12 +11,13 @@ Validates rubric templates against the master schema to ensure:
 """
 
 import sys
-import yaml
 from pathlib import Path
-from typing import Dict, Any, List, Tuple
+from typing import Any
+
+import yaml
 
 
-def load_yaml_file(file_path: Path) -> Dict[str, Any]:
+def load_yaml_file(file_path: Path) -> dict[str, Any]:
     """Load and parse a YAML file."""
     try:
         with open(file_path, 'r', encoding='utf-8') as f:
@@ -29,7 +30,7 @@ def load_yaml_file(file_path: Path) -> Dict[str, Any]:
         sys.exit(1)
 
 
-def validate_parameters(template: Dict[str, Any]) -> List[str]:
+def validate_parameters(template: dict[str, Any]) -> list[str]:
     """Validate template parameters."""
     errors = []
     
@@ -57,7 +58,7 @@ def validate_parameters(template: Dict[str, Any]) -> List[str]:
     return errors
 
 
-def validate_hard_gates(template: Dict[str, Any]) -> List[str]:
+def validate_hard_gates(template: dict[str, Any]) -> list[str]:
     """Validate hard gate configuration."""
     errors = []
     
@@ -68,24 +69,34 @@ def validate_hard_gates(template: Dict[str, Any]) -> List[str]:
     gates = template['hard_gates']
     required_gate_fields = ['fail_condition', 'max_score_if_failed', 'severity']
     valid_severities = ['critical', 'high', 'medium', 'low']
-    
+
     for gate_name, gate_config in gates.items():
-        for field in required_gate_fields:
-            if field not in gate_config:
-                errors.append(f"Hard gate '{gate_name}' missing required field: {field}")
-        
-        if 'severity' in gate_config and gate_config['severity'] not in valid_severities:
-            errors.append(f"Hard gate '{gate_name}' has invalid severity: {gate_config['severity']}")
-        
-        if 'max_score_if_failed' in gate_config:
-            max_score = gate_config['max_score_if_failed']
-            if not isinstance(max_score, int) or max_score < 0 or max_score > 100:
-                errors.append(f"Hard gate '{gate_name}' has invalid max_score_if_failed: {max_score}")
-    
+        _check_gate(gate_name, gate_config, required_gate_fields, valid_severities, errors)
+
     return errors
 
 
-def validate_weighted_dimensions(template: Dict[str, Any]) -> List[str]:
+def _check_gate(
+    gate_name: str,
+    gate_config: dict[str, Any],
+    required_gate_fields: list[str],
+    valid_severities: list[str],
+    errors: list[str],
+) -> None:
+    for field in required_gate_fields:
+        if field not in gate_config:
+            errors.append(f"Hard gate '{gate_name}' missing required field: {field}")
+
+    if 'severity' in gate_config and gate_config['severity'] not in valid_severities:
+        errors.append(f"Hard gate '{gate_name}' has invalid severity: {gate_config['severity']}")
+
+    if 'max_score_if_failed' in gate_config:
+        max_score = gate_config['max_score_if_failed']
+        if not isinstance(max_score, int) or max_score < 0 or max_score > 100:
+            errors.append(f"Hard gate '{gate_name}' has invalid max_score_if_failed: {max_score}")
+
+
+def validate_weighted_dimensions(template: dict[str, Any]) -> list[str]:
     """Validate weighted dimension configuration."""
     errors = []
     
@@ -95,33 +106,45 @@ def validate_weighted_dimensions(template: Dict[str, Any]) -> List[str]:
     
     dimensions = template['weighted_dimensions']
     required_dim_fields = ['weight', 'description', 'scoring_anchors']
-    
+
     total_weight = 0
-    
+
     for dim_name, dim_config in dimensions.items():
-        for field in required_dim_fields:
-            if field not in dim_config:
-                errors.append(f"Dimension '{dim_name}' missing required field: {field}")
-        
-        if 'weight' in dim_config:
-            weight = dim_config['weight']
-            if not isinstance(weight, int) or weight < 0 or weight > 100:
-                errors.append(f"Dimension '{dim_name}' has invalid weight: {weight}")
-            else:
-                total_weight += weight
-        
-        if 'scoring_anchors' in dim_config:
-            anchors = dim_config['scoring_anchors']
-            if not isinstance(anchors, dict) or len(anchors) == 0:
-                errors.append(f"Dimension '{dim_name}' has invalid scoring_anchors: must be non-empty dict")
-    
+        total_weight += _check_dimension(dim_name, dim_config, required_dim_fields, errors)
+
     if total_weight != 100:
         errors.append(f"Total weight sum is {total_weight}, must equal 100")
-    
+
     return errors
 
 
-def validate_required_outputs(template: Dict[str, Any]) -> List[str]:
+def _check_dimension(
+    dim_name: str,
+    dim_config: dict[str, Any],
+    required_dim_fields: list[str],
+    errors: list[str],
+) -> int:
+    weight_sum = 0
+    for field in required_dim_fields:
+        if field not in dim_config:
+            errors.append(f"Dimension '{dim_name}' missing required field: {field}")
+
+    if 'weight' in dim_config:
+        weight = dim_config['weight']
+        if not isinstance(weight, int) or weight < 0 or weight > 100:
+            errors.append(f"Dimension '{dim_name}' has invalid weight: {weight}")
+        else:
+            weight_sum += weight
+
+    if 'scoring_anchors' in dim_config:
+        anchors = dim_config['scoring_anchors']
+        if not isinstance(anchors, dict) or len(anchors) == 0:
+            errors.append(f"Dimension '{dim_name}' has invalid scoring_anchors: must be non-empty dict")
+
+    return weight_sum
+
+
+def validate_required_outputs(template: dict[str, Any]) -> list[str]:
     """Validate required outputs configuration."""
     errors = []
     
@@ -148,7 +171,7 @@ def validate_required_outputs(template: Dict[str, Any]) -> List[str]:
     return errors
 
 
-def validate_template(file_path: Path) -> Tuple[bool, List[str]]:
+def validate_template(file_path: Path) -> tuple[bool, list[str]]:
     """Validate a template file against the master schema."""
     print(f"Validating {file_path}...")
     
@@ -175,46 +198,54 @@ def main():
     templates_dir = repo_root / 'templates'
     
     if sys.argv[1] == '--all':
-        # Validate all templates
-        template_files = list(templates_dir.glob('*.yaml'))
-        if not template_files:
-            print(f"No template files found in {templates_dir}")
-            sys.exit(1)
-        
-        all_valid = True
-        for template_file in template_files:
-            is_valid, errors = validate_template(template_file)
-            if not is_valid:
-                all_valid = False
-                print(f"  VALIDATION FAILED:")
-                for error in errors:
-                    print(f"    - {error}")
-            else:
-                print(f"  VALIDATION PASSED")
-        
-        if all_valid:
-            print("\nAll templates validated successfully!")
-            sys.exit(0)
-        else:
-            print("\nSome templates failed validation")
-            sys.exit(1)
+        _validate_all(templates_dir)
     else:
-        # Validate single template
-        template_file = Path(sys.argv[1])
-        if not template_file.exists():
-            print(f"ERROR: Template file not found: {template_file}")
-            sys.exit(1)
-        
+        _validate_single(sys.argv[1])
+
+
+def _validate_all(templates_dir: Path) -> None:
+    # Validate all templates
+    template_files = list(templates_dir.glob('*.yaml'))
+    if not template_files:
+        print(f"No template files found in {templates_dir}")
+        sys.exit(1)
+
+    all_valid = True
+    for template_file in template_files:
         is_valid, errors = validate_template(template_file)
-        
         if not is_valid:
-            print("VALIDATION FAILED:")
+            all_valid = False
+            print("  VALIDATION FAILED:")
             for error in errors:
-                print(f"  - {error}")
-            sys.exit(1)
+                print(f"    - {error}")
         else:
-            print("VALIDATION PASSED")
-            sys.exit(0)
+            print("  VALIDATION PASSED")
+
+    if all_valid:
+        print("\nAll templates validated successfully!")
+        sys.exit(0)
+    else:
+        print("\nSome templates failed validation")
+        sys.exit(1)
+
+
+def _validate_single(arg: str) -> None:
+    # Validate single template
+    template_file = Path(arg)
+    if not template_file.exists():
+        print(f"ERROR: Template file not found: {template_file}")
+        sys.exit(1)
+
+    is_valid, errors = validate_template(template_file)
+
+    if not is_valid:
+        print("VALIDATION FAILED:")
+        for error in errors:
+            print(f"  - {error}")
+        sys.exit(1)
+    else:
+        print("VALIDATION PASSED")
+        sys.exit(0)
 
 
 if __name__ == '__main__':
